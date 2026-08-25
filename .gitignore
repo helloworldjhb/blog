@@ -3,4 +3,6 @@ node_modules/
 data/*.db
 data/*.db-*
 coverage/
+playwright-report/
+test-results/
 .DS_Store

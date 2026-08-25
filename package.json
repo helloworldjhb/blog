@@ -10,8 +10,11 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "seed": "node scripts/seed.js",
-    "test": "node --test",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/store.js"
+    "test": "node --test test/blog.test.js test/http.test.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/store.js",
+    "visual:install": "playwright install chromium",
+    "visual:update": "playwright test --update-snapshots",
+    "visual:test": "playwright test"
   },
   "dependencies": {
     "better-sqlite3": "^12.2.0",
@@ -24,5 +27,8 @@
   },
   "allowScripts": {
     "better-sqlite3@12.11.1": true
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
   }
 }
