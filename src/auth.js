@@ -50,7 +50,13 @@ export function requireAdmin(config) {
 export function requireCsrf(config) {
   return (req, res, next) => {
     const expected = csrfToken(req.cookies.blog_session || '', config.sessionSecret);
-    if (!req.body._csrf || !safeEqual(req.body._csrf, expected)) return res.status(403).render('error', { title: '请求已失效', message: '安全校验失败，请刷新页面后重试。' });
+    if (!req.body._csrf || !safeEqual(req.body._csrf, expected)) {
+      return res.status(403).render('error', {
+        title: '请求已失效',
+        description: '安全校验失败',
+        message: '安全校验失败，请刷新页面后重试。'
+      });
+    }
     next();
   };
 }

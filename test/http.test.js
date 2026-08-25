@@ -5,7 +5,7 @@ import { openDatabase } from '../src/db.js';
 import { seedDatabase } from '../src/seed-data.js';
 import { BlogStore } from '../src/store.js';
 
-test('关键页面、404、搜索和后台认证形成 HTTP 闭环', async (t) => {
+test('关键页面、404、搜索、后台认证和 CSRF 失败形成 HTTP 闭环', async (t) => {
   const db = openDatabase(':memory:');
   seedDatabase(db);
   const config = {
@@ -36,4 +36,14 @@ test('关键页面、404、搜索和后台认证形成 HTTP 闭环', async (t) =
   const dashboard = await fetch(`${base}/admin`, { headers: { cookie } });
   assert.equal(dashboard.status, 200);
   assert.match(await dashboard.text(), /文章管理/);
+
+  for (const body of [new URLSearchParams(), new URLSearchParams({ _csrf: 'invalid-token' })]) {
+    const csrfFailure = await fetch(`${base}/admin/posts/new`, {
+      method: 'POST',
+      headers: { cookie, 'content-type': 'application/x-www-form-urlencoded' },
+      body
+    });
+    assert.equal(csrfFailure.status, 403);
+    assert.match(await csrfFailure.text(), /安全校验失败，请刷新页面后重试。/);
+  }
 });
