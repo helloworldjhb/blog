@@ -18,7 +18,12 @@ test('关键页面、404、搜索、后台认证和 CSRF 失败形成 HTTP 闭�
   t.after(() => { server.close(); db.close(); });
   const base = `http://127.0.0.1:${server.address().port}`;
 
-  for (const path of ['/', '/categories', '/tags', '/search?q=%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF', '/posts/javascript-event-loop', '/about', '/sitemap.xml']) {
+  const home = await fetch(`${base}/`);
+  assert.equal(home.status, 200);
+  assert.doesNotMatch(home.headers.get('content-security-policy'), /upgrade-insecure-requests/);
+  assert.equal(home.headers.get('strict-transport-security'), null);
+
+  for (const path of ['/categories', '/tags', '/search?q=%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF', '/posts/javascript-event-loop', '/about', '/sitemap.xml']) {
     const response = await fetch(`${base}${path}`);
     assert.equal(response.status, 200, path);
   }

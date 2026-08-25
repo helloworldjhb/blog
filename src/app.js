@@ -22,10 +22,24 @@ function friendlyDatabaseError(error) {
 export function createApp({ store, config }) {
   const app = express();
   const views = path.resolve(import.meta.dirname, '../views');
+  const usesHttps = config.siteUrl.startsWith('https://');
+  const helmetOptions = {
+    contentSecurityPolicy: {
+      directives: {
+        imgSrc: ["'self'", 'data:', 'https:'],
+        scriptSrc: ["'self'"],
+        // Helmet enables this by default. On a plain-HTTP LAN deployment it
+        // upgrades same-origin forms and assets to HTTPS, where no TLS listener
+        // exists, so both the stylesheet and admin login fail in browsers.
+        upgradeInsecureRequests: usesHttps ? [] : null
+      }
+    }
+  };
+  if (!usesHttps) helmetOptions.strictTransportSecurity = false;
   app.set('view engine', 'ejs');
   app.set('views', views);
   app.disable('x-powered-by');
-  app.use(helmet({ contentSecurityPolicy: { directives: { imgSrc: ["'self'", 'data:', 'https:'], scriptSrc: ["'self'"] } } }));
+  app.use(helmet(helmetOptions));
   app.use(express.urlencoded({ extended: false, limit: '1mb' }));
   app.use(express.static(path.resolve(import.meta.dirname, '../public'), { maxAge: config.production ? '7d' : 0 }));
   app.use((req, res, next) => {
