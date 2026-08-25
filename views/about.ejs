@@ -1,0 +1,3 @@
+<%- include('partials/head') %>
+<section class="about-layout"><div class="about-mark">纸<br>上<br>光<br>阴</div><article><header class="page-header"><span>关于本站</span><h1><%= profile.author_name %></h1><p><%= profile.site_description %></p></header><div class="prose"><%- html %></div><% const links = JSON.parse(profile.social_links || '{}'); if (Object.keys(links).length) { %><div class="social-links"><% Object.entries(links).forEach(([name,url]) => { %><a href="<%= url %>" rel="noopener noreferrer"><%= name %> ↗</a><% }) %></div><% } %></article></section>
+<%- include('partials/foot') %>

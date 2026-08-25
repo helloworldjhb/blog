@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <p class="kicker">A QUIET PLACE FOR IDEAS</p>
+  <h1>记录思考，<em>收藏光阴。</em></h1>
+  <p><%= profile.site_description %>。愿每一次阅读，都能带来一点新的启发。</p>
+  <a class="button" href="#latest">开始阅读 ↓</a>
+</section>
+<section id="latest" class="section-heading"><div><span>最新发布</span><h2>近期文章</h2></div><a href="/categories">浏览全部分类 →</a></section>
+<%- include('partials/post-list', { posts }) %>
+<%- include('partials/foot') %>

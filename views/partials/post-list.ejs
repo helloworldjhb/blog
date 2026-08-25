@@ -1,0 +1,24 @@
+<% if (!posts.items.length) { %>
+  <div class="empty"><span>暂无文章</span><p>这里还没有符合条件的已发布内容。</p></div>
+<% } else { %>
+  <div class="post-grid">
+    <% posts.items.forEach(post => { %>
+      <article class="post-card">
+        <% if (post.cover_image) { %><a href="/posts/<%= post.slug %>" tabindex="-1"><img src="<%= post.cover_image %>" alt="" loading="lazy"></a><% } %>
+        <div class="post-card-body">
+          <div class="eyebrow"><a href="/categories/<%= post.category_slug %>"><%= post.category_name %></a><span>·</span><time datetime="<%= post.published_at %>"><%= formatDate(post.published_at) %></time></div>
+          <h2><a href="/posts/<%= post.slug %>"><%= post.title %></a></h2>
+          <p><%= post.excerpt %></p>
+          <div class="card-foot"><span><%= post.readingMinutes %> 分钟阅读</span><a class="read-more" href="/posts/<%= post.slug %>">阅读全文 →</a></div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+  <% if (posts.pages > 1) { const params = new URLSearchParams(typeof query !== 'undefined' && query ? {q: query} : {}); %>
+    <nav class="pagination" aria-label="分页">
+      <% if (posts.page > 1) { params.set('page', posts.page - 1); %><a href="?<%= params.toString() %>">← 上一页</a><% } else { %><span></span><% } %>
+      <span>第 <%= posts.page %> / <%= posts.pages %> 页</span>
+      <% if (posts.page < posts.pages) { params.set('page', posts.page + 1); %><a href="?<%= params.toString() %>">下一页 →</a><% } %>
+    </nav>
+  <% } %>
+<% } %>

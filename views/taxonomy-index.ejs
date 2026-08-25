@@ -1,0 +1,6 @@
+<%- include('partials/head') %>
+<header class="page-header"><span>探索内容</span><h1><%= heading %></h1><p><%= description %></p></header>
+<div class="taxonomy-grid">
+  <% items.forEach(item => { %><a class="taxonomy-card" href="<%= basePath %>/<%= item.slug %>"><strong><%= item.name %></strong><span><%= item.post_count %> 篇文章</span><p><%= item.description || '查看此主题下的全部内容' %></p></a><% }) %>
+</div>
+<%- include('partials/foot') %>

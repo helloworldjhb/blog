@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<div class="admin-title"><div><span class="kicker">EDITOR</span><h1><%= title %></h1></div><a href="/admin">← 返回文章列表</a></div>
+<% if (errors.form) { %><div class="flash danger"><%= errors.form %></div><% } %>
+<form method="post" class="editor-form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="editor-main">
+    <label>标题 <span>1–120 字</span><input name="title" value="<%= post.title || '' %>" maxlength="120" required><small class="field-error"><%= errors.title || '' %></small></label>
+    <label>slug <span>小写字母、数字、连字符</span><input name="slug" value="<%= post.slug || '' %>" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required><small class="field-error"><%= errors.slug || '' %></small></label>
+    <label>摘要 <span>最多 300 字</span><textarea name="excerpt" rows="3" maxlength="300" required><%= post.excerpt || '' %></textarea><small class="field-error"><%= errors.excerpt || '' %></small></label>
+    <label>正文 <span>支持 Markdown</span><textarea class="content-editor" name="content" rows="22" required><%= post.content || '' %></textarea><small class="field-error"><%= errors.content || '' %></small></label>
+  </div>
+  <aside class="editor-aside">
+    <section><h2>发布设置</h2><label>状态<select name="status"><option value="draft" <%= post.status !== 'published' ? 'selected' : '' %>>草稿</option><option value="published" <%= post.status === 'published' ? 'selected' : '' %>>已发布</option></select></label><label>发布时间<input type="datetime-local" name="publishedAt" value="<%= (post.published_at || post.publishedAt || '').slice(0,16) %>"><small class="field-error"><%= errors.publishedAt || '' %></small></label></section>
+    <section><h2>内容归档</h2><label>分类<select name="categoryId" required><option value="">请选择</option><% categories.forEach(item => { %><option value="<%= item.id %>" <%= Number(post.category_id || post.categoryId) === item.id ? 'selected' : '' %>><%= item.name %></option><% }) %></select><small class="field-error"><%= errors.categoryId || '' %></small></label><fieldset><legend>标签</legend><div class="check-list"><% tags.forEach(tag => { %><label><input type="checkbox" name="tagIds" value="<%= tag.id %>" <%= (post.tagIds || []).includes(tag.id) ? 'checked' : '' %>> <%= tag.name %></label><% }) %></div></fieldset></section>
+    <section><h2>图片</h2><label>封面 URL<input type="url" name="coverImage" value="<%= post.cover_image || post.coverImage || '' %>" placeholder="https://…"><small class="field-error"><%= errors.coverImage || '' %></small></label></section>
+    <button class="button wide">保存文章</button>
+  </aside>
+</form>
+<%- include('partials/foot') %>

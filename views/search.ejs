@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<header class="page-header"><span>站内检索</span><h1>搜索文章</h1></header>
+<form class="search-form" action="/search" role="search"><label for="q">关键词</label><div><input id="q" name="q" value="<%= query %>" placeholder="输入标题、摘要或正文关键词" autofocus><button class="button">搜索</button></div></form>
+<% if (!query) { %><div class="empty"><span>输入一个关键词</span><p>支持中文，可检索文章标题、摘要和正文。</p></div><% } else { %>
+  <p class="result-summary">“<strong><%= query %></strong>”共有 <%= posts.total %> 条结果</p>
+  <%- include('partials/post-list', { posts, query }) %>
+<% } %>
+<%- include('partials/foot') %>

@@ -1,0 +1,6 @@
+<%- include('partials/head') %>
+<div class="admin-title"><div><span class="kicker">CONTENT</span><h1>文章管理</h1><p>共 <%= posts.length %> 篇文章</p></div><a class="button" href="/admin/posts/new">＋ 新建文章</a></div>
+<div class="table-wrap"><table><thead><tr><th>标题</th><th>状态</th><th>分类</th><th>发布时间</th><th>操作</th></tr></thead><tbody>
+<% posts.forEach(post => { %><tr><td><strong><%= post.title %></strong><small>/<%= post.slug %></small></td><td><span class="status <%= post.status %>"><%= post.status === 'published' ? '已发布' : '草稿' %></span></td><td><%= post.category_name %></td><td><%= post.published_at ? formatDate(post.published_at) : '—' %></td><td class="actions"><a href="/admin/posts/<%= post.id %>/edit">编辑</a><form method="post" action="/admin/posts/<%= post.id %>/delete" data-confirm="确定删除这篇文章？"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="link-button danger-text">删除</button></form></td></tr><% }) %>
+</tbody></table></div><script src="/admin.js" defer></script>
+<%- include('partials/foot') %>
